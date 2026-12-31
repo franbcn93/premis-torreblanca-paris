@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Premis Torreblanca-París</title>
   <meta name="description" content="Premis anuals d'investigació històrica sobre Torreblanca (Castelló).">
+  <link rel="icon" type="image/png" href="img/icona.png">
+  <link rel="apple-touch-icon" href="img/icona.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://premis-torreblanca-paris.vercel.app/">
+  <meta property="og:title" content="Premis Torreblanca-París">
+  <meta property="og:description" content="Premis anuals d'investigació històrica sobre Torreblanca">
+  <meta property="og:image" content="https://premis-torreblanca-paris.vercel.app/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/estils.css">
 </head>
 <body>
 
-<header>
+<header id="inici">
   <nav aria-label="Principal"><a href="#patronat">Patronat</a><a href="#tematiques">Temàtiques</a><a href="#normativa">Normativa</a><a href="#premis">Premis</a><a href="#contacte">Contacte</a></nav>
   <h1>Premis Torreblanca-París</h1>
   <p class="lead">Premis anuals d'investigació històrica sobre Torreblanca</p>
@@ -87,6 +95,7 @@
           <li>El Patronat no corregirà els treballs recibits. En cas de ser premiats es donarà l'oportunitat (30 dies) per a que l'autor puga revisar el text antes d'imprimir.</li>
         </ol>
         <p><strong>Recomanació: antes d'enviar els treballs serà útil recordar les Normes.</strong></p>
+        <p><a class="boto" href="mailto:premistorreblancaparis@gmail.com?subject=Candidatura%20Premis%20Torreblanca-Par%C3%ADs">Escriure al Patronat</a></p>
       </div>
       <figure>
         <button type="button" aria-label="Ampliar: Escuts i símbols de Torreblanca. Toqueu la làmina per a llegir-la"><img src="img/escuts.jpg" alt="Làmina amb tretze figures numerades de l’escut i els símbols de Torreblanca, amb peus de foto en castellà" width="914" height="1792" loading="lazy"></button>
@@ -98,10 +107,9 @@
 
 <section class="premis" id="premis">
   <div class="w">
-    <div class="dos centrat premi-cap">
-      <div><h2>Premis</h2><p class="gran">Hi ha 3 categories de Premis i consistiran en l'edició impresa dels treballs premiats. Els Premis es publicaran el dia 1 d'agost de cada any i els premis (llibres editats) s'entregaran als premiats entre finals de setembre i primers d'octubre de cada any.</p></div>
-      <figure class="medalla"><img src="img/medalla.webp" alt="Medalla de bronze amb una torre entre dos palmeres i la inscripció Lubricatum MCCCXCVII" width="728" height="728" loading="lazy"></figure>
-    </div>
+    <figure class="medalla"><img src="img/medalla.webp" alt="Medalla de bronze amb una torre entre dos palmeres i la inscripció Lubricatum MCCCXCVII" width="728" height="728" loading="lazy"></figure>
+    <h2>Premis</h2>
+    <p class="gran">Hi ha 3 categories de Premis i consistiran en l'edició impresa dels treballs premiats. Els Premis es publicaran el dia 1 d'agost de cada any i els premis (llibres editats) s'entregaran als premiats entre finals de setembre i primers d'octubre de cada any.</p>
     <div class="llista baix">
       <div><h3>Primer premi</h3><b>60</b><p>llibres editats, degudament registrats i legalitzats.</p></div>
       <div><h3>Segon premi</h3><b>40</b><p>llibres editats, degudament registrats i legalitzats.</p></div>
@@ -113,8 +121,10 @@
 </main>
 
 <footer id="contacte">
-  <div class="w"><h2>Contacte</h2><p class="mail"><a href="mailto:premistorreblancaparis@gmail.com">premistorreblancaparis@gmail.com</a></p></div>
+  <p><strong>Contacte:</strong> <a href="mailto:premistorreblancaparis@gmail.com">premistorreblancaparis@gmail.com</a></p>
 </footer>
+
+<a class="amunt" href="#inici" aria-label="Tornar a l'inici"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <dialog aria-label="Foto ampliada"><button type="button">Tancar</button><img alt=""></dialog>
 <script>
@@ -122,6 +132,8 @@
   const d=document.querySelector('dialog'),g=d.querySelector('img');
   document.querySelectorAll('figure button').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal();d.scrollTop=0});
   d.onclick=()=>d.close();
+  // El botó de pujar apareix quan ja no es veu la portada
+  new IntersectionObserver(([e])=>document.querySelector('.amunt').classList.toggle('visible',!e.isIntersecting)).observe(document.querySelector('header'));
 </script>
 </body>
 </html>
