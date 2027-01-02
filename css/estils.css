@@ -28,6 +28,7 @@ h3{font:800 1.55rem/1.2 Alegreya,Georgia,serif;margin-bottom:.5rem}
 .gran{font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.35}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,6vw,5rem)}
 .centrat{align-items:center}
+@media(min-width:761px){.amb-placa{grid-template-columns:2fr 3fr}}
 .baix{margin-top:clamp(2.5rem,5vw,4rem)}
 .patronat{background:var(--terra);color:#fff}
 .tematiques{background:var(--calc)}
@@ -40,8 +41,6 @@ h3{font:800 1.55rem/1.2 Alegreya,Georgia,serif;margin-bottom:.5rem}
 /* Fotos */
 figure button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:zoom-in}
 figure img{width:100%}
-figcaption{font:400 1.1rem/1.35 Alegreya,Georgia,serif;margin-top:.6rem}
-.parella{display:grid;grid-template-columns:1fr 1.05fr;gap:1.2rem;align-items:end}
 .medalla img{filter:drop-shadow(0 14px 22px #0009)}
 dialog{border:0;padding:0;margin:auto;background:none;max-width:96vw;max-height:94vh;overflow:auto}
 dialog::backdrop{background:#0d1a14e6}
